@@ -1,0 +1,56 @@
+{% extends "landing.html" %}
+{% block body_class %}kids-landing kids-challenges{% endblock %}
+{% block stylesheets %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('views.themes_beta', theme='core', path='css/kids-challenges.css', v='5') }}">
+{% endblock %}
+{% block content %}
+<section class="kids-challenge-page" aria-labelledby="challenges-title">
+  <div class="kids-challenge-errors">{% include "components/errors.html" %}</div>
+  <div x-data="ChallengeBoard" @load-challenges.window="loadChallenges()" @load-challenge.window="loadChallenge($event.detail)">
+    <div x-ref="challengeWindow" id="challenge-window" class="modal fade" tabindex="-1" role="dialog" aria-modal="true" aria-label="Задание" x-data="" x-html="$store.challenge.data.view"></div>
+    <div x-data="KidsChallengeMap">
+      <div class="kids-board-heading">
+        <h1 id="challenges-title"><i class="fas fa-dice" aria-hidden="true"></i> Задания</h1>
+      </div>
+      <div class="kids-board-loading" x-show="!loaded" role="status"><i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i> Загрузка заданий…</div>
+      <p class="kids-board-empty" x-show="loaded && challenges.length === 0" x-cloak>Заданий пока нет. Загляните позже!</p>
+      <div class="kids-board-stage">
+      <img class="kids-map-decor" src="{{ url_for('views.themes_beta', theme='core', path='img/kids-challenge-decor.svg', v='2') }}" alt="" aria-hidden="true">
+      <div class="kids-board-scroll">
+      <div class="kids-game" x-show="loaded && challenges.length > 0" x-cloak >
+        <svg class="kids-map-track" viewBox="0 0 1440 650" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="kids-tile-dark" x2="0.8" y2="1"><stop stop-color="#153d6b"/><stop offset="1" stop-color="#0c2d55"/></linearGradient>
+            <linearGradient id="kids-tile-blue" x2="0.5" y2="1"><stop stop-color="#66c7ff"/><stop offset="1" stop-color="#329ff4"/></linearGradient>
+          </defs>
+          <path class="kids-empty-turn" d="M146 232C67 253 4 322 3 407L145 390C149 362 166 350 177 345Z"/>
+          <path class="kids-start-link" d="M27 124C54 102 76 102 114 109M1241 522C1274 518 1282 521 1300 535"/>
+        </svg>
+        <img class="kids-start-flag" src="{{ url_for('views.themes_beta', theme='core', path='img/kids-start-flag.svg') }}" alt="Старт">
+        <div class="kids-challenge-grid">
+          <template x-for="(c, index) in mapChallenges()" :key="c.id">
+            <button type="button" class="kids-task" :class="{ 'is-solved': c.solved_by_me, 'is-endpoint': isEndpoint(c), 'is-locked': c.type === 'hidden' }" :style="position(index)" :data-position="index + 1" :value="c.id" :disabled="c.type === 'hidden'" @click="loadChallenge(c.id)" :aria-label="label(c)" :aria-haspopup="c.type === 'hidden' ? null : 'dialog'">
+              <svg class="kids-task-shape" viewBox="0 0 190 140" x-bind:view-box.camel="viewBox(index)" preserveAspectRatio="none" aria-hidden="true"><path :d="tilePath(index)" vector-effect="non-scaling-stroke"></path></svg>
+              <span class="kids-task-number" x-text="number(c)"></span>
+              <span class="kids-task-check" x-show="c.solved_by_me" aria-label="Решено"><i class="fas fa-check" aria-hidden="true"></i></span>
+              <span class="kids-task-content">
+              <i class="kids-task-icon fas" :class="icon(c)" aria-hidden="true"></i>
+              <span class="kids-task-name" x-text="c.name"></span>
+              <span class="kids-task-value" x-text="c.type === 'hidden' ? 'Недоступно' : c.value"></span>
+              </span>
+            </button>
+          </template>
+        </div>
+        <img class="kids-finish-flag" src="{{ url_for('views.themes_beta', theme='core', path='img/kids-finish-flag.svg') }}" alt="Финиш">
+      </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('views.themes_beta', theme='core', path='js/kids-challenges.js', v='3') }}"></script>
+  {{ Assets.js("assets/js/challenges.js") }}
+{% endblock %}

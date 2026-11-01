@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="{{ get_locale() }}" data-bs-theme="dark">
+<head>
+  <title>{{ title or Configs.ctf_name }}</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="{{ Configs.ctf_small_icon }}" type="image/x-icon">
+
+  {{ meta | safe }}
+
+  {% block stylesheets %}
+    {{ Assets.css("assets/scss/main.scss") }}
+    <link rel="stylesheet" href="{{ url_for('views.themes_beta', theme='core', path='css/landing.css', v='5') }}">
+    <link rel="stylesheet" href="{{ url_for('views.themes_beta', theme='core', path='css/kids-interior.css', v='2') }}">
+  {% endblock %}
+
+  {{ Plugins.styles }}
+
+
+
+  <script type="text/javascript">
+      window.init = {
+          'urlRoot': "{{ request.script_root }}",
+          'csrfNonce': "{{ Session.nonce }}",
+          'userMode': "{{ Configs.user_mode }}",
+          'userId': {{ Session.id }},
+          'userName': {{ User.name | tojson }},
+          'userEmail': {{ User.email | tojson }},
+          'userVerified': {{ User.verified | tojson }},
+          'teamId': {{ Team.id | tojson }},
+          'teamName': {{ Team.name | tojson }},
+          'start': {{ Configs.start | tojson }},
+          'end': {{ Configs.end | tojson }},
+          'themeSettings': {{ Configs.theme_settings | tojson }},
+          'eventSounds': [
+            "/themes/core/static/sounds/notification.webm",
+            "/themes/core/static/sounds/notification.mp3",
+          ],
+      };
+      // Readable labels on the stock profile score charts.
+      const kidsChartTheme = {
+        textStyle: { color: '#c9e4ff' },
+        title: { text: 'Динамика баллов', textStyle: { color: '#edf6ff' } },
+        legend: { textStyle: { color: '#c9e4ff' } },
+        tooltip: { backgroundColor: '#103154', borderColor: '#548bb8', textStyle: { color: '#edf6ff' } },
+        xAxis: [{ axisLabel: { color: '#aacbe8' } }],
+        yAxis: [{ axisLabel: { color: '#aacbe8' } }],
+      };
+      window.userScoreGraphChartOptions = kidsChartTheme;
+      window.teamScoreGraphChartOptions = kidsChartTheme;
+  </script>
+
+  {{ Configs.theme_header }}
+</head>
+<body class="{% block body_class %}kids-landing kids-interior kids-view-{{ (request.endpoint or 'error') | replace('.', '-') }}{% endblock %}">
+{% block navbar %}{% include "components/kids-navbar.html" %}{% endblock %}
+
+<main role="main">
+  {% block content %}
+  {% endblock %}
+</main>
+
+{% block dialogs %}{% endblock %}
+
+{% include "components/snackbar.html" %}
+
+{% block footer %}{% endblock %}
+
+{% include "components/notifications.html" %}
+
+{% block scripts %}
+  {{ Assets.js("assets/js/page.js") }}
+{% endblock %}
+
+<script defer src="{{ url_for('views.themes_beta', theme='core', path='js/landing.js', v='3') }}"></script>
+
+{{ Plugins.scripts }}
+
+{{ Configs.theme_footer }}
+</body>
+</html>

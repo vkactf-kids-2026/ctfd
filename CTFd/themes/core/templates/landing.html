@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block body_class %}kids-landing{% endblock %}
+
+{% block content %}
+<section class="kids-hero" aria-labelledby="kids-title">
+  <img class="kids-board" src="{{ url_for('views.themes_beta', theme='core', path='img/kids-board.svg', v='3') }}" alt="" aria-hidden="true">
+  <div class="kids-intro">
+    <svg class="kids-crown" viewBox="0 0 80 64" aria-hidden="true">
+      <path d="m9 17 16 14L40 6l15 25 16-14-6 35c-17-4-33-4-50 0Z" fill="currentColor"/>
+      <path d="M17 58h46" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      <g fill="currentColor"><circle cx="9" cy="17" r="4"/><circle cx="40" cy="6" r="4"/><circle cx="71" cy="17" r="4"/></g>
+    </svg>
+    <h1 id="kids-title"><span>VKACTF</span><span class="kids-blue">KIDS 2026</span></h1>
+    <a class="kids-enter" href="{{ url_for('challenges.listing') }}">Участвовать <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+{% endblock %}
+
+
+
+{% block footer %}{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+{% endblock %}

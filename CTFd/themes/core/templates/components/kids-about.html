@@ -1,0 +1,8 @@
+<dialog class="kids-about" id="kids-about" aria-labelledby="kids-about-title">
+  <form method="dialog"><button class="kids-close" aria-label="Закрыть">×</button></form>
+  <p class="kids-blue">ИГРАЙ • УЧИСЬ • ЗАХВАТЫВАЙ</p>
+  <h2 id="kids-about-title">VKACTF KIDS 2026</h2>
+  {% if Configs.ctf_description %}<p>{{ Configs.ctf_description }}</p>{% endif %}
+  <div class="kids-about-content">{{ content | safe }}</div>
+  <a class="kids-enter" href="{{ url_for('challenges.listing') }}">НАЧАТЬ CTF <span aria-hidden="true">→</span></a>
+</dialog>

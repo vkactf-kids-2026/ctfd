@@ -1,0 +1,5 @@
+{$CTF_DOMAIN} {
+    encode zstd gzip
+    header -Server
+    reverse_proxy ctfd:8000
+}

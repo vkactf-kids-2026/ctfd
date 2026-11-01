@@ -1,0 +1,102 @@
+name: vkactf
+
+services:
+  ctfd:
+    build: .
+    restart: unless-stopped
+    environment:
+      FLASK_ENV: production
+      FLASK_DEBUG: "0"
+      SECRET_KEY: ${CTF_SECRET_KEY:?Run scripts/generate_env.py first}
+      DATABASE_HOST: db
+      DATABASE_NAME: ctfd
+      DATABASE_USER: ctfd
+      DATABASE_PASSWORD: ${CTF_DB_PASSWORD:?Run scripts/generate_env.py first}
+      REDIS_URL: redis://cache:6379/0
+      WORKERS: ${CTF_WORKERS:-2}
+      REVERSE_PROXY: "true"
+      SESSION_COOKIE_SECURE: "true"
+      UPLOAD_FOLDER: /var/uploads
+      LOG_FOLDER: /var/log/CTFd
+      ACCESS_LOG: "-"
+      ERROR_LOG: "-"
+      UPDATE_CHECK: "false"
+      PRESET_CONFIGS: '{"ctf_theme":"core","default_locale":"ru"}'
+    volumes:
+      - uploads:/var/uploads
+      - logs:/var/log/CTFd
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthcheck', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+    networks: [web, backend]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      CTF_DOMAIN: ${CTF_DOMAIN:?Set your domain in .env}
+    volumes:
+      - ./conf/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      ctfd:
+        condition: service_healthy
+    networks: [web]
+
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ctfd
+      MARIADB_USER: ctfd
+      MARIADB_PASSWORD: ${CTF_DB_PASSWORD:?Run scripts/generate_env.py first}
+      MARIADB_ROOT_PASSWORD: ${CTF_DB_ROOT_PASSWORD:?Run scripts/generate_env.py first}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks: [backend]
+
+  cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - cache:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [backend]
+
+networks:
+  web:
+  backend:
+    internal: true
+
+volumes:
+  database:
+  cache:
+  uploads:
+  logs:
+  caddy_data:
+  caddy_config:

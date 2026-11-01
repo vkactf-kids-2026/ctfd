@@ -1,0 +1,5 @@
+    {% if Configs.ctf_logo %}
+      <img class="kids-logo" src="{{ url_for('views.files', path=Configs.ctf_logo) }}" alt="">
+    {% else %}
+      <img class="kids-logo" src="{{ url_for('views.themes_beta', theme='core', path='img/kids-logo.svg') }}" alt="">
+    {% endif %}

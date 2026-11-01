@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" fill="none">
+  <defs>
+    <linearGradient id="road" x1="1000" y1="100" x2="1100" y2="950" gradientUnits="userSpaceOnUse"><stop stop-color="#204b83"/><stop offset="1" stop-color="#1c447a"/></linearGradient>
+    <linearGradient id="card" x2="1" y2="1"><stop stop-color="#173c69"/><stop offset="1" stop-color="#102d50"/></linearGradient>
+    <linearGradient id="dice-front" x2=".8" y2="1"><stop stop-color="#153a65"/><stop offset="1" stop-color="#0b2443"/></linearGradient>
+    <linearGradient id="dice-top" x2="1" y2="1"><stop stop-color="#285993"/><stop offset="1" stop-color="#12325b"/></linearGradient>
+    <linearGradient id="pawn" x2="1" y2=".5"><stop stop-color="#69baff"/><stop offset=".3" stop-color="#4b9bec"/><stop offset=".32" stop-color="#204e87"/><stop offset="1" stop-color="#1b4275"/></linearGradient>
+    <radialGradient id="head" cx=".3" cy=".2" r=".9"><stop stop-color="#2b609d"/><stop offset="1" stop-color="#173d6c"/></radialGradient>
+    <g id="crown" stroke="#326bb0" stroke-width="7" stroke-linejoin="round"><path d="m0 12 22 24L43 0l22 36 25-24-8 56H8Z"/><path d="M12 56h67"/><g fill="#326bb0" stroke="none"><circle cy="12" r="5"/><circle cx="43" r="5"/><circle cx="90" cy="12" r="5"/></g></g>
+    <g id="flag" stroke="#326bb0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="108" rx="25" ry="10"/><path d="M0 106V0m2 10c25-9 24 17 62 5v39C33 66 31 40 2 52"/><circle r="5" fill="#326bb0" stroke="none"/></g>
+    <g id="spark" fill="#2d62a3"><path d="M0-27 7-7 25 0 7 7 0 27-7 7-25 0-7-7Z"/></g>
+<linearGradient xmlns="http://www.w3.org/2000/svg" id="die-top" x1="55" y1="8" x2="91" y2="79" gradientUnits="userSpaceOnUse"><stop stop-color="#235888" /><stop offset="1" stop-color="#12395f" /></linearGradient>
+    
+<linearGradient xmlns="http://www.w3.org/2000/svg" id="die-left" x1="16" y1="45" x2="88" y2="146" gradientUnits="userSpaceOnUse"><stop stop-color="#164878" /><stop offset="1" stop-color="#0c2b4e" /></linearGradient>
+    
+<linearGradient xmlns="http://www.w3.org/2000/svg" id="die-right" x1="84" y1="80" x2="141" y2="112" gradientUnits="userSpaceOnUse"><stop stop-color="#205b90" /><stop offset="1" stop-color="#10375f" /></linearGradient>
+    
+  </defs>
+  <!-- Winding game board, drawn behind the central title. -->
+  <g fill="url(#road)" stroke="#2d5e9f" stroke-width="5">
+    <path d="M-85 653C100 590 132 579 193 621L378 724C523 707 663 773 786 815c270 91 437-52 562-118 128-68 191-206 409-205l20 157c-216-9-235 172-555 283l-116-116C906 877 783 872 667 917L474 850 208 763C77 718-5 780-85 818Z"/>
+    <path d="M-50 780 252 655M208 763l213-51m21 130 161-95m64 170 88-105m237 103-14-76m243 93-118-116m65 64-176 35m270-156 177 75m-20-178 156 64m-106-122 149 49"/>
+    <path d="M1747 103c-181-3-273 65-376 177-10 11-6 20 10 25 108 39 178 57 340 89l20-94c-90-16-156-32-212-57 45-57 110-98 215-105Z"/>
+    <path d="m1503 154 95 42-87 150m87-150 86 23m-264 100c27-41 6-58 52-71l48-2"/>
+  </g>
+  <g stroke="#2d5e9f" stroke-width="4" stroke-dasharray="17 18" opacity=".85">
+    <path d="M-15 240C95 145 177 153 239 182s127 79 173 138 47 142-12 191-128 72-224 103"/>
+    <path d="M1471 156c-178 39-233 69-180 126s232 107 215 199"/>
+    <path d="M616 749c168-88 272 69 431 10 115-42 92-139 303-111"/>
+  </g>
+  <!-- Cards on the left. -->
+  <g transform="translate(211 299) rotate(14)">
+    <rect x="16" y="0" width="167" height="236" rx="17" fill="url(#card)" stroke="#28568f" stroke-width="6"/>
+    <text x="101" y="171" fill="#25558f" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="156">?</text>
+  </g>
+  <g transform="translate(-37 285) rotate(-14)">
+    <rect width="220" height="298" rx="22" fill="url(#card)" stroke="#3267a7" stroke-width="6"/>
+    <use href="#crown" transform="translate(52 105) scale(1.12)"/>
+  </g>
+  <use href="#flag" transform="translate(382 136) rotate(2)"/>
+  <use href="#flag" transform="translate(968 688) rotate(7)"/>
+  <path d="m969 698 59 11-21 17 18 12-61-4" fill="#326bb0"/>
+  <use href="#crown" transform="translate(1591 247) rotate(15) scale(.7)"/>
+  <use href="#spark" transform="translate(1348 463)"/>
+  <use href="#spark" transform="translate(438 617)" opacity=".65"/>
+  <!-- Shared dice geometry and face-aligned pips. -->
+<g xmlns="http://www.w3.org/2000/svg" transform="translate(177 624) scale(1.5)" id="kids-die">
+    <ellipse cx="86" cy="151" rx="68" ry="15" fill="#061c35" opacity=".42" />
+    <g stroke="#90d2ff" stroke-width="4.5" stroke-linejoin="round">
+      <path d="M16 45 84 80 88 146 20 111Z" fill="url(#die-left)" />
+      <path d="M84 80 138 44 142 110 88 146Z" fill="url(#die-right)" />
+      <path d="M16 45 70 9 138 44 84 80Z" fill="url(#die-top)" />
+    </g>
+    <path d="M20 44 70 12 133 44M19 50 23 108" stroke="#e1f5ff" stroke-width="2.5" stroke-linecap="round" opacity=".75" />
+    <g transform="matrix(.68 .35 .54 -.36 16 45)" fill="#f0faff">
+      <circle cx="25" cy="22" r="7" /><circle cx="25" cy="50" r="7" /><circle cx="25" cy="78" r="7" />
+      <circle cx="75" cy="22" r="7" /><circle cx="75" cy="50" r="7" /><circle cx="75" cy="78" r="7" />
+    </g>
+    <g transform="matrix(.68 .35 .04 .66 16 45)" fill="#d8f1ff">
+      <circle cx="25" cy="25" r="7" /><circle cx="75" cy="25" r="7" /><circle cx="50" cy="50" r="7" /><circle cx="25" cy="75" r="7" /><circle cx="75" cy="75" r="7" />
+    </g>
+    <g transform="matrix(.54 -.36 .04 .66 84 80)" fill="#5caff0">
+      <circle cx="25" cy="25" r="7.5" /><circle cx="75" cy="25" r="7.5" /><circle cx="25" cy="75" r="7.5" /><circle cx="75" cy="75" r="7.5" />
+    </g>
+  </g>
+
+  <!-- Playing piece on the right. -->
+  <ellipse cx="1444" cy="730" rx="96" ry="29" transform="rotate(-7 1444 730)" fill="#071c36" opacity=".7"/>
+  <path d="M1399 607 1359 691q-20 2-20 27v16c20 23 93 33 129 9l2-28-10-13-21-95Z" fill="url(#pawn)" stroke="#2a609f" stroke-width="4"/>
+  <path d="m1398 610-38 97c32 14 74 14 95 2" stroke="#62b3fc" stroke-width="6"/>
+  <path d="m1357 712 3 30" stroke="#72c0ff" stroke-width="5"/>
+  <circle cx="1423" cy="577" r="39" fill="url(#head)" stroke="#65b6ff" stroke-width="9"/>
+  <path d="M1421 539c-30-2-47 24-31 49" stroke="#7ac5ff" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="1407" cy="556" r="6" fill="#579deb" opacity=".7"/>
+</svg>

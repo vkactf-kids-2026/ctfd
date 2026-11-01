@@ -1,0 +1,87 @@
+body.kids-challenges { background: #0d2b50; }
+.kids-challenges [x-cloak] { display: none !important; }
+.kids-challenges .kids-header { position: relative; }
+.kids-challenges .kids-nav .is-active { color: #40d8ff; }
+.kids-challenges .kids-nav .is-active::after { background: #40d8ff; }
+.kids-challenge-page { min-height: calc(100svh - 94px); padding: 35px 4.6% 20px; background: radial-gradient(ellipse at 48% 45%, #12355e00, #09234255); }
+.kids-challenge-errors:empty { display: none; }
+.kids-board-heading { max-width: 1520px; margin: 0 auto 50px; }
+.kids-board-heading h1 { display: flex; gap: 32px; align-items: center; color: #f5f8ff; margin: 0; font: 900 clamp(40px, 4.1vw, 70px)/1.2 Lato, Arial, sans-serif; letter-spacing: -1px; }
+.kids-board-heading h1 > i { font-size: 70px; }
+.kids-board-loading, .kids-board-empty { padding: 100px 20px; text-align: center; color: #b9dcff; font-size: 20px; }
+.kids-board-loading i { margin-right: 12px; }
+.kids-board-stage { position: relative; max-width: 1520px; margin: 0 auto; isolation: isolate; }
+.kids-board-scroll { position: relative; overflow: visible; }
+.kids-game { position: relative; width: 100%; min-width: 940px; max-width: 1520px; aspect-ratio: 1440 / 650; margin: 0 auto; isolation: isolate; container-type: inline-size; }
+.kids-map-track, .kids-challenge-grid { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kids-map-track { z-index: -1; overflow: visible; pointer-events: none; }
+.kids-empty-turn { fill: url(#kids-tile-dark); stroke: #7bc7fc; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.kids-start-link { stroke: #60b8f5; stroke-width: 7; fill: none; }
+.kids-map-decor { position: absolute; z-index: -1; width: 100%; height: 100%; inset: 0; pointer-events: none; }
+.kids-task { position: absolute; left: var(--tile-x); top: var(--tile-y); width: var(--tile-width); height: var(--tile-height); padding: 0; border: 0; background: transparent; color: #f6f8ff; font-family: Lato, Arial, sans-serif; cursor: pointer; pointer-events: none; -webkit-tap-highlight-color: transparent; }
+.kids-task-shape { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.kids-task-shape path { fill: url(#kids-tile-dark); stroke: #7bc7fc; stroke-width: 3; transition: filter .15s; pointer-events: visiblePainted; }
+.kids-task:hover .kids-task-shape path { filter: brightness(1.3); }
+.kids-task:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 20px; z-index: 2; }
+.kids-task.is-endpoint, .kids-task.is-solved { color: #082c46; }
+.kids-task.is-endpoint .kids-task-shape path, .kids-task.is-solved .kids-task-shape path { fill: url(#kids-tile-blue); stroke: #b3eaff; }
+.kids-task.is-locked { color: #a7c8e6; cursor: not-allowed; }
+.kids-task.is-locked .kids-task-shape path { filter: brightness(.8); }
+.kids-task-number { position: absolute; top: 10%; left: 12%; font-size: clamp(18px, 2cqw, 30px); font-weight: 900; line-height: 1; }
+.kids-task-check { position: absolute; top: 10%; right: 12%; font-size: 16px; }
+.kids-task-content { position: absolute; left: var(--content-x); top: var(--content-y); width: 88%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: .45cqw; pointer-events: none; }
+.kids-task-icon { font-size: clamp(23px, 2.4cqw, 36px); line-height: 1.15; }
+.kids-task-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 100%; overflow-wrap: anywhere; font-size: clamp(14px, 1.5cqw, 23px); font-weight: 700; line-height: 1.12; }
+.kids-task-value { color: #f6f8ff; font-size: clamp(19px, 1.8cqw, 28px); font-weight: 900; line-height: 1.15; }
+.kids-task.is-locked .kids-task-value { font-size: 18px; color: #a7c8e6; }
+.kids-task[data-position="6"] .kids-task-content { width: 60%; }
+.kids-task[data-position="7"] .kids-task-number { top: 24%; left: 45%; }
+.kids-task[data-position="7"] .kids-task-content { width: 80%; }
+.kids-task[data-position="13"] .kids-task-number { top: 16%; left: 28%; }
+.kids-task[data-position="13"] .kids-task-content { width: 65%; }
+.kids-start-flag, .kids-finish-flag { position: absolute; width: 7.7%; height: 25%; object-fit: contain; pointer-events: none; }
+.kids-start-flag { top: 0; left: -.4%; }
+.kids-finish-flag { left: 87.8%; top: 60%; }
+/* Preserve stock Bootstrap challenge behavior, with a readable dark dialog. */
+.kids-challenges #challenge-window .modal-content { color: #edf7ff; background: #12335c; border: 2px solid #65b6ff; border-radius: 20px; }
+.kids-challenges #challenge-window .modal-header, .kids-challenges #challenge-window .modal-footer { border-color: #3b6087; }
+.kids-challenges #challenge-window .challenge-name, .kids-challenges #challenge-window .challenge-value { color: #f5f8ff; }
+.kids-challenges #challenge-window .nav-link, .kids-challenges #challenge-window a { color: #80c8ff; }
+.kids-challenges #challenge-window .nav-link.active { color: #103052; background: #8ed0ff; }
+.kids-challenges #challenge-window .btn-close { filter: brightness(0) invert(1); }
+.kids-challenges #challenge-window .form-control { color: #f5f8ff; background: #0b284b; border-color: #588fbc; }
+.kids-challenges #challenge-window .form-control::placeholder { color: #a8c7e5; }
+.kids-challenges #challenge-window .table { --bs-table-color: #eaf5ff; --bs-table-bg: transparent; --bs-table-border-color: #3b6087; }
+
+@media (max-width: 1040px) {
+  .kids-board-scroll { overflow-x: auto; overflow-y: hidden; padding: 8px 5px 20px; margin: -8px -5px -20px; }
+  .kids-map-decor { opacity: .35; object-fit: contain; object-position: right top; }
+}
+@media (max-width: 900px) {
+  .kids-challenge-page { padding: 25px 20px 30px; }
+  .kids-board-heading { margin-bottom: 30px; }
+  .kids-board-heading h1 { gap: 15px; font-size: 40px; }
+  .kids-board-heading h1 > i { font-size: 43px; }
+}
+@media (max-width: 560px) {
+  .kids-challenge-page { padding: 20px 16px 30px; }
+  .kids-board-heading h1 { font-size: 37px; }
+}
+@media (max-width: 768px) {
+  .kids-board-stage { max-width: 480px; }
+  .kids-board-scroll { overflow: visible; padding: 3px; margin: 0; }
+  .kids-game { min-width: 0; max-width: none; aspect-ratio: auto; }
+  .kids-map-decor, .kids-map-track, .kids-start-flag, .kids-finish-flag, .kids-task-shape { display: none; }
+  .kids-challenge-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; height: auto; }
+  .kids-task { position: relative; inset: auto; width: 100%; height: 132px; border: 2px solid #7bc7fc; border-radius: 20px; background: linear-gradient(135deg, #173e6b, #0f2e55); pointer-events: auto; }
+  .kids-task:hover { background: #1b4874; }
+  .kids-task.is-endpoint, .kids-task.is-solved { border-color: #b3eaff; background: linear-gradient(135deg, #66c7ff, #329ff4); }
+  .kids-task.is-locked { border-color: #4c8fbc; background: #0b284b; }
+  .kids-task[data-position] .kids-task-content { left: 50%; top: 50%; width: 80%; gap: 5px; }
+  .kids-task[data-position] .kids-task-number { left: 18px; top: 14px; font-size: 22px; }
+  .kids-task-check { top: 14px; right: 18px; }
+  .kids-task-icon { font-size: 28px; }
+  .kids-task-name { font-size: 20px; }
+  .kids-task-value { font-size: 23px; }
+}
+@media (prefers-reduced-motion: reduce) { .kids-task-shape path { transition: none; } }

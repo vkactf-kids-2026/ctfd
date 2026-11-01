@@ -1,0 +1,47 @@
+{% extends "landing.html" %}
+{% block body_class %}kids-landing kids-login{% endblock %}
+{% block stylesheets %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('views.themes_beta', theme='core', path='css/kids-login.css', v='2') }}">
+{% endblock %}
+{% block content %}
+<section class="kids-login-page" aria-labelledby="login-title">
+  <img class="kids-login-board" src="{{ url_for('views.themes_beta', theme='core', path='img/kids-login-board.svg', v='3') }}" alt="" aria-hidden="true">
+  <div class="kids-login-layout">
+    <a class="kids-login-brand" href="{{ url_for('views.static_html', route='index') }}" aria-label="VKACTF Kids 2026 — Главная">
+      {% include "components/kids-logo.html" %}
+      <span>VKACTF <span class="kids-blue">KIDS 2026</span></span>
+    </a>
+    <div class="kids-login-card">
+      <h1 id="login-title">{% trans %}Login{% endtrans %}</h1>
+      <div class="kids-login-messages">{% include "components/errors.html" %}</div>
+      {% if integrations.mlc() %}
+        <a class="kids-login-oauth" href="{{ url_for('auth.oauth_login') }}">Войти через Major League Cyber</a>
+      {% endif %}
+      {% with form = Forms.auth.LoginForm() %}
+        <form method="post" accept-charset="utf-8" class="kids-login-form">
+          <div class="kids-login-field">
+            {{ form.name.label(class="visually-hidden") }}
+            <i class="fas fa-user" aria-hidden="true"></i>
+            {{ form.name(class="kids-login-input", value=name or '', placeholder='Логин или почта', autocomplete='username', required=True, spellcheck='false', autocapitalize='none') }}
+          </div>
+          <div class="kids-login-field">
+            {{ form.password.label(class="visually-hidden") }}
+            <i class="fas fa-lock" aria-hidden="true"></i>
+            {{ form.password(class="kids-login-input", placeholder='Пароль', autocomplete='current-password', required=True) }}
+          </div>
+          {{ form.submit(class="kids-login-submit", value='Войти') }}
+          {{ form.nonce() }}
+        </form>
+      {% endwith %}
+      {% if registration_visible() %}
+        <p class="kids-login-register">Нет аккаунта? <a href="{{ url_for('auth.register') }}">Зарегистрироваться</a></p>
+      {% endif %}
+    </div>
+    <a class="kids-login-reset" href="{{ url_for('auth.reset_password') }}">{% trans %}Forgot your password?{% endtrans %}</a>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+  {{ Assets.js("assets/js/page.js") }}
+{% endblock %}

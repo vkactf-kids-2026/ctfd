@@ -1,0 +1,80 @@
+/* The board illustration and landing styles are local, build-free theme assets. */
+body.kids-landing {
+  margin: 0;
+  padding: 0;
+  color: #f4f7ff;
+  background: #12335c;
+  font-family: Lato, Arial, sans-serif;
+}
+.kids-landing *, .kids-landing *::before, .kids-landing *::after { box-sizing: border-box; }
+.kids-landing main { margin: 0; padding: 0; }
+.kids-landing a { text-decoration: none; }
+.kids-blue { color: #69b7ff; }
+.kids-header { position: absolute; z-index: 5; top: 0; left: 0; width: 100%; padding: 18px 5.8%; display: flex; align-items: center; justify-content: space-between; gap: 35px; }
+.kids-brand { display: flex; align-items: center; gap: 17px; color: #f4f7ff; white-space: nowrap; font-size: clamp(18px, 1.65vw, 29px); font-weight: 900; }
+.kids-brand:hover { color: #fff; }
+.kids-logo { width: 58px; height: 58px; object-fit: contain; }
+.kids-menu { display: contents; }
+.kids-menu-toggle { display: none; border: 0; background: transparent; }
+.kids-menu > .kids-nav { display: flex; }
+.kids-nav { align-items: center; justify-content: flex-end; gap: clamp(8px, 1.1vw, 18px); flex-wrap: wrap; }
+.kids-nav a { position: relative; display: flex; gap: 8px; align-items: center; padding: 12px 5px 20px; font-size: 16px; color: #f4f7ff; white-space: nowrap; }
+.kids-nav i { font-size: 21px; }
+.kids-nav a:hover, .kids-nav .is-active { color: #73beff; }
+.kids-nav .is-active::after { content: ''; position: absolute; bottom: 0; left: -5px; right: -5px; height: 3px; background: #69b7ff; }
+.kids-hero { position: relative; min-height: 760px; min-height: max(760px, 100svh); overflow: hidden; display: grid; place-items: center; isolation: isolate; background: radial-gradient(ellipse at 50% 40%, #163b69 0%, #12335c 65%, #102e54 100%); }
+.kids-board { position: absolute; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: center; pointer-events: none; }
+.kids-intro { text-align: center; padding: 118px 20px 115px; width: 100%; }
+.kids-intro > .kids-enter { margin-top: 70px; }
+.kids-crown { width: 80px; height: 64px; color: #6bb9ff; margin-bottom: 14px; }
+.kids-intro h1 { display: flex; flex-direction: column; margin: 0; font-family: Lato, Arial, sans-serif; font-size: clamp(76px, 8vw, 140px); line-height: .94; font-weight: 1000; letter-spacing: -5px; text-shadow: 0 3px 2px #09274b55; }
+.kids-intro h1 > span:first-child { font-size: 1.16em; }
+.kids-tagline { margin: 28px 0 31px; color: #69b7ff; font-size: 22px; letter-spacing: 8px; }
+.kids-tagline span { margin: 0 6px; }
+.kids-enter { display: inline-flex; align-items: center; justify-content: center; gap: 42px; min-width: 320px; min-height: 74px; padding: 16px 30px; border: 1px solid #8acbff55; border-radius: 20px; color: #103052; background: #69b7ff; box-shadow: inset 0 1px 12px #a6d7ff33, 0 8px 24px #09294b22; font-size: 28px; font-weight: 900; transition: background .15s, transform .15s; }
+.kids-enter span { font-size: 36px; font-weight: 400; line-height: 1; }
+.kids-enter:hover { color: #103052; background: #92ceff; transform: translateY(-2px); }
+.kids-landing a:focus-visible, .kids-landing summary:focus-visible, .kids-landing button:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
+.kids-about { width: min(640px, calc(100% - 32px)); max-height: 85svh; padding: 40px; border: 1px solid #5796d2; border-radius: 20px; color: #f4f7ff; background: #12335c; }
+.kids-about::backdrop { background: #06172bd9; }
+.kids-about h2 { color: #fff; font-weight: 900; }
+.kids-about-content { margin: 24px 0; overflow-wrap: anywhere; }
+.kids-about-content img { max-width: 100%; height: auto; }
+.kids-close { float: right; border: 0; color: #fff; background: transparent; font-size: 30px; line-height: 1; cursor: pointer; }
+@media (min-width: 1500px) { .kids-intro { transform: translateY(-12px); } }
+@media (max-width: 1200px) {
+  .kids-header { padding: 18px 4%; gap: 18px; }
+  .kids-brand { gap: 10px; font-size: 20px; }
+  .kids-logo { width: 44px; height: 48px; }
+  .kids-nav { gap: 12px; }
+  .kids-nav a { font-size: 15px; gap: 8px; }
+  .kids-nav i { font-size: 20px; }
+}
+@media (max-width: 900px) {
+  .kids-header { padding: 18px 24px; }
+  .kids-menu { display: block; }
+  .kids-menu-toggle { display: flex; flex-direction: column; gap: 5px; padding: 12px; cursor: pointer; }
+  .kids-menu-toggle span { width: 24px; height: 2px; background: #e9f4ff; }
+  .kids-menu > .kids-nav { display: none; position: absolute; top: 80px; left: 20px; right: 20px; padding: 16px 20px; border: 1px solid #386a9c; border-radius: 16px; background: #102e54f7; box-shadow: 0 16px 40px #061b3388; }
+  .kids-menu.is-open > .kids-nav { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .kids-nav a { padding: 14px 8px; font-size: 17px; }
+  .kids-nav .is-active::after { left: 8px; right: 8px; height: 2px; }
+  .kids-hero { min-height: max(680px, 100svh); }
+  .kids-intro h1 { font-size: clamp(64px, 10vw, 90px); letter-spacing: -3px; }
+  .kids-tagline { font-size: 16px; letter-spacing: 5px; }
+  .kids-board { opacity: .65; }
+}
+@media (max-width: 480px) {
+  .kids-header { padding: 14px 16px; }
+  .kids-brand { font-size: 17px; gap: 8px; }
+  .kids-logo { width: 38px; height: 44px; }
+  .kids-intro { padding: 105px 12px 130px; }
+  .kids-intro h1 { font-size: clamp(46px, 12vw, 60px); letter-spacing: -2px; }
+  .kids-crown { width: 58px; height: 48px; }
+  .kids-tagline { margin: 25px 0 30px; font-size: 12px; letter-spacing: 3px; }
+  .kids-tagline span { margin: 0 3px; }
+  .kids-enter { min-width: 260px; min-height: 64px; font-size: 23px; border-radius: 16px; gap: 28px; }
+  .kids-about { padding: 25px; }
+  .kids-about .kids-enter { min-width: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .kids-enter { transition: none; } }

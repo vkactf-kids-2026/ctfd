@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="82 77 732 716" fill="none">
+  <title>Ракета, орбита и раскрытая книга</title>
+  <g stroke="#95d6ff" stroke-width="25" stroke-linecap="round" stroke-linejoin="round">
+    <!-- The globe and the far side of the orbit. -->
+    <path d="M391 214C265 245 172 357 173 487c0 43 10 81 27 116"/>
+    <path d="M509 224c36 11 70 26 101 45M701 363c19 43 30 92 25 146"/>
+    <path d="M180 402c-45 29-68 54-64 83 7 51 114 72 254 60"/>
+    <path d="M531 519c147-42 263-99 254-149-4-20-25-36-57-48"/>
+    <!-- Open book: the central spine, pages and curved lower edge. -->
+    <path d="M450 496v260"/>
+    <path d="M403 496v107c-68-34-129-20-186 29"/>
+    <path d="M497 496v107c77-42 152-63 226-60"/>
+    <path d="M245 670c54-57 145-60 205 69 45-100 135-142 247-127"/>
+    <path d="M280 704c45-44 108-30 122 49"/>
+    <path d="M487 753c12-61 83-91 156-70"/>
+    <path d="M307 724c85 53 201 59 302-8"/>
+    <!-- Hollow rocket body and two swept fins. -->
+    <path d="m450 110 28 40v255l-28 42-28-42V150Z"/>
+  </g>
+  <g fill="#95d6ff" stroke="#95d6ff" stroke-width="14" stroke-linejoin="round">
+    <path d="m387 269-47 55v141l47-54Z"/>
+    <path d="m513 269 47 55v141l-47-54Z"/>
+  </g>
+  <circle cx="661" cy="305" r="48" fill="#95d6ff"/>
+</svg>

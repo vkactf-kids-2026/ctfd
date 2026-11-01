@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 164" fill="none">
+  <defs>
+    <linearGradient id="pole" x1="22" x2="39" gradientUnits="userSpaceOnUse"><stop stop-color="#66baff"/><stop offset=".5" stop-color="#f3fbff"/><stop offset="1" stop-color="#87cdff"/></linearGradient>
+    <linearGradient id="cloth" x1="36" y1="24" x2="102" y2="79" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset=".5" stop-color="#b4deff"/><stop offset="1" stop-color="#edf8ff"/></linearGradient>
+    <pattern id="checks" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-5)"><path d="M0 0H14V14H0ZM14 14H28V28H14Z" fill="#164b7c"/></pattern>
+    <clipPath id="banner"><path d="M31 25C53 12 69 40 104 21L109 77C77 94 57 66 36 80Z"/></clipPath>
+  </defs>
+  <ellipse cx="43" cy="147" rx="30" ry="10" fill="#061e3b" opacity=".4"/>
+  <ellipse cx="37" cy="140" rx="27" ry="10" fill="#1b507f" stroke="#a0dcff" stroke-width="3"/>
+  <ellipse cx="37" cy="140" rx="19" ry="5" fill="#10365f" stroke="#58a7e9" stroke-width="2"/>
+  <g clip-path="url(#banner)">
+    <path d="M26 14H114V96H26Z" fill="url(#cloth)"/>
+    <path d="M26 14H114V96H26Z" fill="url(#checks)"/>
+    <path d="M59 20C63 36 60 67 67 87M87 20C84 39 92 63 90 87" stroke="#e4f6ff" stroke-opacity=".22" stroke-width="7"/>
+  </g>
+  <path d="M31 25C53 12 69 40 104 21L109 77C77 94 57 66 36 80" stroke="#b5e3ff" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M25 18 36 137" stroke="#174b79" stroke-width="10" stroke-linecap="round"/>
+  <path d="M25 18 36 137" stroke="url(#pole)" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="25" cy="17" r="5" fill="#f2faff"/>
+  <ellipse cx="36" cy="137" rx="7" ry="3" fill="#d6f1ff"/>
+</svg>

@@ -1,0 +1,15 @@
+{% extends "landing.html" if request.endpoint == 'views.static_html' and request.view_args.get('route') == 'index' else "base.html" %}
+
+{% block content %}
+  {% if request.endpoint == 'views.static_html' and request.view_args.get('route') == 'index' %}
+    {{ super() }}
+  {% else %}
+  <div class="container">
+    {{ content | safe }}
+  </div>
+  {% endif %}
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+{% endblock %}

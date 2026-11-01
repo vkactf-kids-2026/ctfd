@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 164" fill="none">
+  <defs>
+    <linearGradient id="pole" x1="23" x2="34" gradientUnits="userSpaceOnUse"><stop stop-color="#62baff"/><stop offset=".5" stop-color="#f5fbff"/><stop offset="1" stop-color="#a0d9ff"/></linearGradient>
+    <linearGradient id="cloth" x1="30" y1="25" x2="99" y2="76" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset=".32" stop-color="#d4edff"/><stop offset=".58" stop-color="#fff"/><stop offset="1" stop-color="#a9d9ff"/></linearGradient>
+  </defs>
+  <ellipse cx="38" cy="148" rx="31" ry="10" fill="#061e3b" opacity=".4"/>
+  <ellipse cx="31" cy="140" rx="27" ry="10" fill="#1a4f7e" stroke="#b5e5ff" stroke-width="3"/>
+  <ellipse cx="31" cy="140" rx="19" ry="5" fill="#10365f" stroke="#68b8f4" stroke-width="2"/>
+  <path d="M30 25C54 13 67 44 104 30L89 50 105 70C70 84 56 60 30 72Z" fill="url(#cloth)" stroke="#d8efff" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M56 25C62 39 54 55 60 70" stroke="#7db9ea" stroke-opacity=".25" stroke-width="3"/>
+  <path d="M29 18 30 137" stroke="#174b79" stroke-width="10" stroke-linecap="round"/>
+  <path d="M29 18 30 137" stroke="url(#pole)" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="29" cy="17" r="5" fill="#f2faff"/>
+  <ellipse cx="30" cy="137" rx="7" ry="3" fill="#e8f7ff"/>
+</svg>

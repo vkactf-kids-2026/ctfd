@@ -1,0 +1,39 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 650" fill="none">
+  <defs>
+    <linearGradient id="card" x1="0" y1="0" x2="130" y2="170" gradientUnits="userSpaceOnUse"><stop stop-color="#164573"/><stop offset="1" stop-color="#0d2b50"/></linearGradient>
+    <linearGradient id="die-top" x1="55" y1="8" x2="91" y2="79" gradientUnits="userSpaceOnUse"><stop stop-color="#235888"/><stop offset="1" stop-color="#12395f"/></linearGradient>
+    <linearGradient id="die-left" x1="16" y1="45" x2="88" y2="146" gradientUnits="userSpaceOnUse"><stop stop-color="#164878"/><stop offset="1" stop-color="#0c2b4e"/></linearGradient>
+    <linearGradient id="die-right" x1="84" y1="80" x2="141" y2="112" gradientUnits="userSpaceOnUse"><stop stop-color="#205b90"/><stop offset="1" stop-color="#10375f"/></linearGradient>
+    <g id="spark" stroke="#337bb8" stroke-width="3.5" stroke-linejoin="round"><path d="M0-22 5-5 18 0 5 5 0 22-5 5-18 0-5-5Z"/></g>
+  </defs>
+  <g stroke="#2d68a0" stroke-width="3" stroke-dasharray="16 16" opacity=".65">
+    <path d="M650 8C784-58 860-35 973 0M0 202C59 213 91 228 126 260M1 553C74 557 92 586 152 633M1209 640C1325 609 1336 552 1439 524"/>
+  </g>
+  <g transform="translate(1278 18) rotate(20)" stroke="#367eb9" stroke-width="4"><rect width="113" height="153" rx="13" fill="url(#card)"/></g>
+  <g transform="translate(1230 38) rotate(-15)" stroke="#408dcd" stroke-width="4">
+    <rect width="116" height="153" rx="13" fill="url(#card)"/>
+    <path d="m29 58 17 17 13-25 14 25 17-17-5 37H35Z" stroke-linejoin="round"/>
+  </g>
+  <use href="#spark" transform="translate(22 264)"/>
+  <use href="#spark" transform="translate(1301 230) scale(.85)"/>
+  <!-- Three distinct faces share their vertices. Pips use each face's projection. -->
+  <g transform="translate(1284 240)">
+    <ellipse cx="86" cy="151" rx="68" ry="15" fill="#061c35" opacity=".42"/>
+    <g stroke="#90d2ff" stroke-width="4.5" stroke-linejoin="round">
+      <path d="M16 45 84 80 88 146 20 111Z" fill="url(#die-left)"/>
+      <path d="M84 80 138 44 142 110 88 146Z" fill="url(#die-right)"/>
+      <path d="M16 45 70 9 138 44 84 80Z" fill="url(#die-top)"/>
+    </g>
+    <path d="M20 44 70 12 133 44M19 50 23 108" stroke="#e1f5ff" stroke-width="2.5" stroke-linecap="round" opacity=".75"/>
+    <g transform="matrix(.68 .35 .54 -.36 16 45)" fill="#f0faff">
+      <circle cx="25" cy="22" r="7"/><circle cx="25" cy="50" r="7"/><circle cx="25" cy="78" r="7"/>
+      <circle cx="75" cy="22" r="7"/><circle cx="75" cy="50" r="7"/><circle cx="75" cy="78" r="7"/>
+    </g>
+    <g transform="matrix(.68 .35 .04 .66 16 45)" fill="#d8f1ff">
+      <circle cx="25" cy="25" r="7"/><circle cx="75" cy="25" r="7"/><circle cx="50" cy="50" r="7"/><circle cx="25" cy="75" r="7"/><circle cx="75" cy="75" r="7"/>
+    </g>
+    <g transform="matrix(.54 -.36 .04 .66 84 80)" fill="#5caff0">
+      <circle cx="25" cy="25" r="7.5"/><circle cx="75" cy="25" r="7.5"/><circle cx="25" cy="75" r="7.5"/><circle cx="75" cy="75" r="7.5"/>
+    </g>
+  </g>
+</svg>

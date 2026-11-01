@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 847" fill="none">
+  <defs>
+    <linearGradient id="card" x2="1" y2="1"><stop stop-color="#123b69"/><stop offset="1" stop-color="#0b2b51"/></linearGradient>
+    <linearGradient id="piece" x2="1" y2=".3"><stop stop-color="#62b8ff"/><stop offset=".3" stop-color="#4399e8"/><stop offset=".32" stop-color="#1c4c81"/><stop offset="1" stop-color="#123860"/></linearGradient>
+<linearGradient xmlns="http://www.w3.org/2000/svg" id="die-top" x1="55" y1="8" x2="91" y2="79" gradientUnits="userSpaceOnUse"><stop stop-color="#235888" /><stop offset="1" stop-color="#12395f" /></linearGradient>
+    
+<linearGradient xmlns="http://www.w3.org/2000/svg" id="die-left" x1="16" y1="45" x2="88" y2="146" gradientUnits="userSpaceOnUse"><stop stop-color="#164878" /><stop offset="1" stop-color="#0c2b4e" /></linearGradient>
+    
+<linearGradient xmlns="http://www.w3.org/2000/svg" id="die-right" x1="84" y1="80" x2="141" y2="112" gradientUnits="userSpaceOnUse"><stop stop-color="#205b90" /><stop offset="1" stop-color="#10375f" /></linearGradient>
+    
+  </defs>
+  <g stroke="#255b96" stroke-width="3" stroke-dasharray="17 15">
+    <path d="M240 275c111 38 128-37 224-21m749 8c151-62 185-176 336-58 59 45 69 64 135 66M-30 426c174-18 275 252 21 302m1440-111c98-15 123-75 263-77"/>
+  </g>
+  <g transform="translate(169 180) rotate(20)" stroke="#3d8cd2" stroke-width="4"><rect width="124" height="150" rx="13" fill="url(#card)"/></g>
+  <g transform="translate(79 195) rotate(-17)" stroke="#408fdb" stroke-width="4">
+    <rect width="126" height="158" rx="13" fill="url(#card)"/>
+    <path d="m30 63 18 17 14-26 15 25 18-16-5 38H36Z"/>
+  </g>
+  <!-- Shared dice geometry and face-aligned pips. -->
+<g xmlns="http://www.w3.org/2000/svg" transform="translate(1418 211)" id="kids-die">
+    <ellipse cx="86" cy="151" rx="68" ry="15" fill="#061c35" opacity=".42" />
+    <g stroke="#90d2ff" stroke-width="4.5" stroke-linejoin="round">
+      <path d="M16 45 84 80 88 146 20 111Z" fill="url(#die-left)" />
+      <path d="M84 80 138 44 142 110 88 146Z" fill="url(#die-right)" />
+      <path d="M16 45 70 9 138 44 84 80Z" fill="url(#die-top)" />
+    </g>
+    <path d="M20 44 70 12 133 44M19 50 23 108" stroke="#e1f5ff" stroke-width="2.5" stroke-linecap="round" opacity=".75" />
+    <g transform="matrix(.68 .35 .54 -.36 16 45)" fill="#f0faff">
+      <circle cx="25" cy="22" r="7" /><circle cx="25" cy="50" r="7" /><circle cx="25" cy="78" r="7" />
+      <circle cx="75" cy="22" r="7" /><circle cx="75" cy="50" r="7" /><circle cx="75" cy="78" r="7" />
+    </g>
+    <g transform="matrix(.68 .35 .04 .66 16 45)" fill="#d8f1ff">
+      <circle cx="25" cy="25" r="7" /><circle cx="75" cy="25" r="7" /><circle cx="50" cy="50" r="7" /><circle cx="25" cy="75" r="7" /><circle cx="75" cy="75" r="7" />
+    </g>
+    <g transform="matrix(.54 -.36 .04 .66 84 80)" fill="#5caff0">
+      <circle cx="25" cy="25" r="7.5" /><circle cx="75" cy="25" r="7.5" /><circle cx="25" cy="75" r="7.5" /><circle cx="75" cy="75" r="7.5" />
+    </g>
+  </g>
+
+  <g transform="translate(1581 675)">
+    <ellipse cx="7" cy="98" rx="53" ry="15" fill="#071e3b" opacity=".45"/>
+    <path d="m-9 7-29 67q-9 1-10 14l-1 15c16 18 64 22 86 6l1-23-9-8L11 7Z" fill="url(#piece)"/>
+    <path d="m-12 13-24 64c16 10 43 11 61 2" stroke="#4599e5" stroke-width="4"/>
+    <circle cy="-4" r="24" fill="#174579" stroke="#469ce8" stroke-width="4"/>
+    <circle cx="-9" cy="-15" r="4" fill="#5ba8ec" opacity=".8"/>
+  </g>
+</svg>

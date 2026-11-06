@@ -1,0 +1,23 @@
+.durak-app { min-height: 420px; }
+.durak-app h2 { font-size: 25px; }
+.durak-toolbar, .durak-room, .durak-stats, .durak-actions { display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-bottom:20px; }
+.durak-room { justify-content:space-between; padding:18px; border:1px solid #427eb1; border-radius:15px; background:#153d66; }
+.durak-stats { justify-content:space-between; color:#b7d9f8; }
+.durak-opponent { display:flex; gap:5px; justify-content:center; margin:15px 0 25px; }
+.durak-back { width:30px; height:46px; border:1px solid #8fcfff; border-radius:5px; background:repeating-linear-gradient(45deg,#164c80,#164c80 4px,#26639a 4px,#26639a 6px); }
+.durak-table { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:18px; min-height:190px; padding:20px; background:#071f3880; border:1px solid #39688e; border-radius:22px; }
+.durak-pair { position:relative; padding:0 22px 23px 0; }
+.durak-pair .durak-card + .durak-card { position:absolute; top:24px; left:22px; transform:rotate(8deg); }
+.durak-card { display:inline-flex; flex-direction:column; justify-content:space-between; align-items:flex-start; width:70px; height:99px; padding:7px 9px; border:2px solid #b8d5ef; border-radius:10px; color:#122e4d; background:#f2f7fd; font:700 22px/1.1 Arial,sans-serif; box-shadow:0 3px 8px #0004; }
+button.durak-card:hover:not(:disabled) { transform:translateY(-5px); border-color:#52baff; }
+.durak-card.red { color:#bc294d; }
+.durak-card.selected { outline:3px solid #54dafa; outline-offset:3px; }
+.durak-card:disabled { opacity:1; cursor:default; }
+.durak-card span:last-child { align-self:flex-end; font-size:28px; }
+.durak-hand { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; padding:18px 0; }
+.durak-status { text-align:center; color:#8fdcff; font-size:22px; font-weight:700; margin:20px 0; }
+.durak-actions { justify-content:center; }
+.durak-rules { border-top:1px solid #42739b; margin-top:30px; padding-top:18px; color:#bcd5ec; }
+.durak-rules summary { cursor:pointer; color:#8fdcff; margin-bottom:12px; }
+#durak-error { color:#ffd1ce; padding:12px; border:1px solid #bd7283; border-radius:10px; }
+@media(max-width:600px) { .durak-card { width:55px; height:80px; font-size:18px; padding:6px; } .durak-card span:last-child { font-size:23px; } .durak-hand { gap:7px; } .durak-table { padding:14px 5px; gap:10px; } .durak-stats { font-size:14px; gap:7px; } }

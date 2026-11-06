@@ -18,6 +18,9 @@
         <a {% if request.endpoint in ['users.listing', 'users.public'] %}class="is-active" aria-current="page"{% endif %} href="{{ url_for('users.listing') }}"><i class="fas fa-user-friends" aria-hidden="true"></i> Участники</a>
       {% endif %}
       <a href="{{ url_for('views.notifications') }}" {% if request.endpoint == 'views.notifications' %}class="is-active" aria-current="page"{% endif %}><i class="fas fa-bell" aria-hidden="true"></i> Уведомления</a>
+      {% if durak_enabled %}
+        <a href="{{ url_for('durak.page') }}" {% if request.blueprint == 'durak' %}class="is-active" aria-current="page"{% endif %}><i class="fas fa-dice" aria-hidden="true"></i> Дурак</a>
+      {% endif %}
       {% for page in Plugins.user_menu_pages %}
         <a href="{{ page.route }}" {% if page.link_target %}target="{{ page.link_target }}" rel="noopener"{% endif %}>{{ page.title }}</a>
       {% endfor %}

@@ -15,13 +15,22 @@
     
 <linearGradient xmlns="http://www.w3.org/2000/svg" id="die-right" x1="84" y1="80" x2="141" y2="112" gradientUnits="userSpaceOnUse"><stop stop-color="#205b90" /><stop offset="1" stop-color="#10375f" /></linearGradient>
     
+    <path id="login-lower-track" d="M-80 680C70 610 110 610 180 650C380 760 570 830 825 845C1080 860 1285 740 1430 620C1530 540 1620 500 1750 500L1750 640C1585 640 1525 720 1430 795C1240 920 1040 945 805 925C575 905 400 855 180 755C70 700-5 745-80 810Z"/>
+    <path id="login-upper-track" d="M1750 179C1590 157 1495 226 1410 340Q1395 360 1420 372C1540 418 1650 454 1750 480L1750 360C1650 343 1585 320 1510 300C1575 228 1665 206 1750 211Z"/>
+    <clipPath id="login-lower-clip"><use href="#login-lower-track"/></clipPath>
+    <clipPath id="login-upper-clip"><use href="#login-upper-track"/></clipPath>
+    <g id="pennant" stroke="#326bb0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="108" rx="25" ry="10"/><path d="M0 106V0"/><circle r="5" fill="#326bb0" stroke="none"/><path d="M3 12C22 5 39 22 62 16L45 33 62 49C39 55 22 38 3 45Z" fill="#326bb0" stroke="none"/></g>
   </defs>
   <!-- Continuous game track around the login form. -->
-  <g fill="url(#road)" stroke="#2d5e9f" stroke-width="5">
-    <path d="M-70 689C53 620 101 605 162 647L383 774C570 841 739 867 927 840c197-28 303-112 412-186 101-69 210-143 405-149v137c-156 8-193 78-258 142-80 78-211 119-367 135-278 29-505-7-748-68l106-65C216 720 97 653-70 688Z"/>
-    <path d="m146 728 107-66m118 189 110-65m87 104 90-49m249 83-15-80m248 57-25-92m244 19-126-56m254-70-111-36m-8-99 132 40"/>
-    <path d="M1747 179c-181-22-275 72-334 162q-12 23 15 32c65 21 151 20 237 75l85-95c-77-10-146-29-204-48 45-57 97-92 198-108Z"/>
-    <path d="m1566 197 87 48m-175 15 117 43-50 94"/>
+  <g fill="url(#road)" stroke="#2d5e9f" stroke-width="5" stroke-linejoin="round">
+    <use href="#login-lower-track"/>
+    <use href="#login-upper-track"/>
+    <g fill="none" clip-path="url(#login-lower-clip)">
+      <path d="M20 590 90 800M195 605 135 810M365 700 285 865M545 760 465 925M725 800 690 970M900 805 930 975M1060 770 1120 950M1210 690 1315 910M1355 595 1470 810M1500 500 1600 710M1650 465 1710 685"/>
+    </g>
+    <g fill="none" clip-path="url(#login-upper-clip)">
+      <path d="M1540 170 1640 260M1480 260 1590 310 1540 450M1680 320 1635 490"/>
+    </g>
   </g>
   <g stroke="#2d5e9f" stroke-width="4" stroke-dasharray="17 18" opacity=".85">
     <path d="M-15 240C95 145 177 153 239 182s127 79 173 138 47 142-12 191-128 72-224 103"/>
@@ -38,8 +47,7 @@
     <use href="#crown" transform="translate(46 91) scale(.9)"/>
   </g>
   <use href="#flag" transform="translate(377 179) rotate(2)"/>
-  <use href="#flag" transform="translate(839 780) rotate(7)"/>
-  <path d="m840 790 53 7-18 14 15 12-55-4" fill="#326bb0"/>
+  <use href="#pennant" transform="translate(839 780) rotate(7)"/>
 
   <use href="#spark" transform="translate(1283 459)"/>
   <use href="#spark" transform="translate(431 611)" opacity=".65"/>

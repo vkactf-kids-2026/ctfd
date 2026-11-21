@@ -13,9 +13,9 @@ body.kids-interior {
 .kids-interior main > .container { max-width: 1300px; width: calc(100% - 70px); margin: 0 auto 30px; padding: 30px 36px; border: 2px solid #468ec8; border-radius: 27px; background: linear-gradient(125deg, #12365deb, #0b2b50ed); box-shadow: inset 0 0 25px #3777ae0a, 0 15px 45px #041b301a; }
 .kids-interior main > .jumbotron { margin: 0; padding: 32px 0 35px; background: transparent !important; }
 .kids-interior .jumbotron > .container { max-width: 1380px; width: calc(100% - 70px); }
-.kids-interior .jumbotron h1 { margin: 0; color: #f6f9ff; font: 900 clamp(36px, 3.7vw, 62px)/1.2 Lato, Arial, sans-serif; letter-spacing: -.8px; overflow-wrap: anywhere; }
+.kids-interior .jumbotron h1 { margin: 0; color: #f6f9ff; font: 700 clamp(36px, 3.7vw, 62px)/1.2 "Golos Text Variable", Arial, sans-serif; letter-spacing: -.8px; overflow-wrap: anywhere; }
 .kids-interior h2, .kids-interior h3 { color: #f4f8ff; font-weight: 700; letter-spacing: 0; }
-.kids-interior .jumbotron h1::before { display: inline-block; margin-right: 25px; color: #e9f6ff; font-family: 'Font Awesome 6 Free'; font-weight: 900; }
+.kids-interior .jumbotron h1::before { display: inline-block; margin-right: 25px; color: #e9f6ff; font-family: 'Font Awesome 6 Free'; font-weight: 700; }
 .kids-view-teams-listing .jumbotron h1::before { content: '\f0c0'; }
 .kids-view-users-listing .jumbotron h1::before { content: '\f500'; }
 .kids-view-views-settings .jumbotron h1::before { content: '\f013'; }
@@ -49,7 +49,7 @@ body.kids-interior {
 .kids-interior .table { --bs-table-color: #f0f7ff; --bs-table-bg: transparent; --bs-table-striped-bg: #28558466; --bs-table-striped-color: #f5f8ff; --bs-table-hover-bg: #34638b66; --bs-table-hover-color: #fff; --bs-table-border-color: #3c6e97; margin-bottom: 0; font-size: 17px; }
 .kids-interior .table th, .kids-interior .table td { padding: 14px 20px; vertical-align: middle; }
 .kids-interior .table thead { color: #e6f4ff; background: #11355a; }
-.kids-interior .table thead th { font-size: 18px; font-weight: 900; }
+.kids-interior .table thead th { font-size: 18px; font-weight: 700; }
 .kids-interior .table tbody td:first-child a { color: #eef7ff; font-weight: 700; }
 .kids-interior .table tbody tr:last-child > * { border-bottom: 0; }
 .kids-interior .kids-table-scroll { max-width: 100%; overflow-x: auto; border: 2px solid #438bc5; border-radius: 19px; margin: 18px 0 24px; }

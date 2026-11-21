@@ -21,6 +21,8 @@ export default defineConfig({
             { src: "./assets/kids/css/*", dest: "static/css" },
             { src: "./assets/kids/js/*", dest: "static/js" },
             { src: "./assets/kids/img/*", dest: "static/img" },
+            { src: "./node_modules/@fontsource-variable/golos-text/files/golos-text-{cyrillic,latin}-wght-normal.woff2", dest: "static/webfonts" },
+            { src: "./node_modules/@fontsource-variable/golos-text/LICENSE", dest: "static/webfonts", rename: "golos-text-LICENSE.txt" },
             // https://github.com/vitejs/vite/issues/1618#issuecomment-764579557
             {
               src: "./node_modules/@fortawesome/fontawesome-free/webfonts/**/*",

@@ -15,13 +15,22 @@
     
 <linearGradient xmlns="http://www.w3.org/2000/svg" id="die-right" x1="84" y1="80" x2="141" y2="112" gradientUnits="userSpaceOnUse"><stop stop-color="#205b90" /><stop offset="1" stop-color="#10375f" /></linearGradient>
     
+    <path id="lower-track" d="M-100 660C70 595 115 575 184 615C385 735 455 695 650 775C875 870 1050 855 1235 755C1390 671 1460 497 1750 492L1750 640C1530 635 1505 795 1320 875C1080 986 890 985 653 914C450 851 368 817 184 729C87 683-8 760-100 790Z"/>
+    <path id="upper-track" d="M1750 103C1573 100 1470 162 1372 280Q1358 298 1381 306C1490 347 1598 375 1750 396L1750 278C1619 257 1546 232 1503 212C1568 155 1640 137 1750 137Z"/>
+    <clipPath id="lower-track-clip"><use href="#lower-track"/></clipPath>
+    <clipPath id="upper-track-clip"><use href="#upper-track"/></clipPath>
+    <g id="pennant" stroke="#326bb0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><ellipse cy="108" rx="25" ry="10"/><path d="M0 106V0"/><circle r="5" fill="#326bb0" stroke="none"/><path d="M3 12C22 5 39 22 62 16L45 33 62 49C39 55 22 38 3 45Z" fill="#326bb0" stroke="none"/></g>
   </defs>
   <!-- Winding game board, drawn behind the central title. -->
-  <g fill="url(#road)" stroke="#2d5e9f" stroke-width="5">
-    <path d="M-85 653C100 590 132 579 193 621L378 724C523 707 663 773 786 815c270 91 437-52 562-118 128-68 191-206 409-205l20 157c-216-9-235 172-555 283l-116-116C906 877 783 872 667 917L474 850 208 763C77 718-5 780-85 818Z"/>
-    <path d="M-50 780 252 655M208 763l213-51m21 130 161-95m64 170 88-105m237 103-14-76m243 93-118-116m65 64-176 35m270-156 177 75m-20-178 156 64m-106-122 149 49"/>
-    <path d="M1747 103c-181-3-273 65-376 177-10 11-6 20 10 25 108 39 178 57 340 89l20-94c-90-16-156-32-212-57 45-57 110-98 215-105Z"/>
-    <path d="m1503 154 95 42-87 150m87-150 86 23m-264 100c27-41 6-58 52-71l48-2"/>
+  <g fill="url(#road)" stroke="#2d5e9f" stroke-width="5" stroke-linejoin="round">
+    <use href="#lower-track"/>
+    <use href="#upper-track"/>
+    <g fill="none" clip-path="url(#lower-track-clip)">
+      <path d="M-10 590 80 780M170 560 110 790M335 655 240 820M510 690 400 880M690 750 590 960M845 795 800 1010M995 795 1020 1010M1135 745 1245 970M1270 655 1430 830M1400 540 1570 705M1550 475 1645 655"/>
+    </g>
+    <g fill="none" clip-path="url(#upper-track-clip)">
+      <path d="M1475 120 1600 190M1550 195 1485 365M1640 230 1600 405"/>
+    </g>
   </g>
   <g stroke="#2d5e9f" stroke-width="4" stroke-dasharray="17 18" opacity=".85">
     <path d="M-15 240C95 145 177 153 239 182s127 79 173 138 47 142-12 191-128 72-224 103"/>
@@ -38,8 +47,7 @@
     <use href="#crown" transform="translate(52 105) scale(1.12)"/>
   </g>
   <use href="#flag" transform="translate(382 136) rotate(2)"/>
-  <use href="#flag" transform="translate(968 688) rotate(7)"/>
-  <path d="m969 698 59 11-21 17 18 12-61-4" fill="#326bb0"/>
+  <use href="#pennant" transform="translate(968 688) rotate(7)"/>
   <use href="#crown" transform="translate(1591 247) rotate(15) scale(.7)"/>
   <use href="#spark" transform="translate(1348 463)"/>
   <use href="#spark" transform="translate(438 617)" opacity=".65"/>

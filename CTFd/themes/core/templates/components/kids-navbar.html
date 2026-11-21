@@ -15,7 +15,6 @@
         {% if Configs.user_mode == 'teams' %}
           <a {% if (request.endpoint or '').startswith('teams.') and request.endpoint != 'teams.private' %}class="is-active" aria-current="page"{% endif %} href="{{ url_for('teams.listing') }}"><i class="fas fa-users" aria-hidden="true"></i> Команды</a>
         {% endif %}
-        <a {% if request.endpoint in ['users.listing', 'users.public'] %}class="is-active" aria-current="page"{% endif %} href="{{ url_for('users.listing') }}"><i class="fas fa-user-friends" aria-hidden="true"></i> Участники</a>
       {% endif %}
       <a href="{{ url_for('views.notifications') }}" {% if request.endpoint == 'views.notifications' %}class="is-active" aria-current="page"{% endif %}><i class="fas fa-bell" aria-hidden="true"></i> Уведомления</a>
       {% if durak_enabled %}
@@ -30,12 +29,8 @@
           <a href="{{ url_for('teams.private') }}" {% if request.endpoint == 'teams.private' %}class="is-active" aria-current="page"{% endif %}><i class="fas fa-user-friends" aria-hidden="true"></i> Моя команда</a>
         {% endif %}
         <a href="{{ url_for('users.private') }}" {% if request.endpoint == 'users.private' %}class="is-active" aria-current="page"{% endif %}><i class="fas fa-user" aria-hidden="true"></i> Профиль</a>
-        <a href="{{ url_for('views.settings') }}" aria-label="Настройки" title="Настройки" {% if request.endpoint == 'views.settings' %}class="is-active" aria-current="page"{% endif %}><i class="fas fa-cog" aria-hidden="true"></i><span>Настройки</span></a>
         <a href="{{ url_for('auth.logout') }}" aria-label="Выйти"><i class="fas fa-sign-out-alt" aria-hidden="true"></i></a>
       {% else %}
-        {% if registration_visible() %}
-          <a href="{{ url_for('auth.register') }}" {% if request.endpoint == 'auth.register' %}class="is-active" aria-current="page"{% endif %}><i class="fas fa-user-plus" aria-hidden="true"></i> Регистрация</a>
-        {% endif %}
         <a {% if request.endpoint == 'auth.login' %}class="is-active" aria-current="page"{% endif %} href="{{ url_for('auth.login') }}"><i class="fas fa-user" aria-hidden="true"></i> Вход</a>
       {% endif %}
     </nav>

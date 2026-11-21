@@ -2,7 +2,7 @@
 {% block body_class %}kids-landing kids-scoreboard{% endblock %}
 {% block stylesheets %}
   {{ super() }}
-  <link rel="stylesheet" href="{{ url_for('views.themes_beta', theme='core', path='css/kids-scoreboard.css') }}">
+  <link rel="stylesheet" href="{{ url_for('views.themes_beta', theme='core', path='css/kids-scoreboard.css', v='3') }}">
 {% endblock %}
 {% block content %}
 <section class="kids-score-page" aria-labelledby="scoreboard-title" x-data="KidsScoreboard">
@@ -19,8 +19,13 @@
   <div class="kids-score-error" x-show="error" x-cloak role="alert"><span x-text="error"></span> <button type="button" @click="update()">Повторить</button></div>
   <div class="kids-podium" x-show="loaded && standings.length && !query.trim()" x-cloak aria-label="Три лидера">
     <svg class="kids-podium-track" viewBox="0 0 1040 100" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M100 12C210-1 815-1 940 12L991 49Q1025 80 932 90H107Q12 82 48 52Z" fill="#153f70" stroke="#4d9ae0" stroke-width="4"/>
-      <path d="m104 90 37-42 47-14m32 57 28-55m98 55 15-60m111 60 6-60m124 60-5-60m135 60-18-60m144 60-28-55m142 55-45-50-37-9" stroke="#4d9ae0" stroke-width="4" fill="none"/>
+      <defs>
+        <path id="kids-podium-outline" d="M100 12C210-1 815-1 940 12L991 49Q1025 80 932 90H107Q12 82 48 52Z"/>
+        <clipPath id="kids-podium-track-clip"><use href="#kids-podium-outline"/></clipPath>
+      </defs>
+      <use href="#kids-podium-outline" fill="#153f70"/>
+      <path d="m104 90 37-42 47-14m32 57 28-55m98 55 15-60m111 60 6-60m124 60-5-60m135 60-18-60m144 60-28-55m142 55-45-50-37-9" stroke="#4d9ae0" stroke-width="4" fill="none" clip-path="url(#kids-podium-track-clip)"/>
+      <use href="#kids-podium-outline" fill="none" stroke="#4d9ae0" stroke-width="4"/>
     </svg>
     <div class="kids-podium-winners">
       <template x-for="standing in standings.slice(0, 3)" :key="standing.account_id">

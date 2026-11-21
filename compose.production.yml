@@ -21,7 +21,7 @@ services:
       ACCESS_LOG: "-"
       ERROR_LOG: "-"
       UPDATE_CHECK: "false"
-      PRESET_CONFIGS: '{"ctf_theme":"core","default_locale":"ru"}'
+      PRESET_CONFIGS: '{"ctf_theme":"core","default_locale":"ru","registration_visibility":"private"}'
     volumes:
       - uploads:/var/uploads
       - logs:/var/log/CTFd

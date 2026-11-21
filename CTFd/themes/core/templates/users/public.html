@@ -63,7 +63,7 @@
       <div>
         <h2 class="text-center">
           {% if account.place %}
-            {{ account.place }} <small>место</small>
+            {{ account.get_place(numeric=True) }} <small>место</small>
           {% endif %}
         </h2>
         <h2 class="text-center">

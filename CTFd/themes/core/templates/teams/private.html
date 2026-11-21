@@ -256,7 +256,7 @@
         {# Public page hiding is done at the route level #}
         {% if scores_visible() %}
           {% if place %}
-            {{ place }}
+            {{ team.get_place(numeric=True) }}
             <small>{% trans %}place{% endtrans %}</small>
           {% endif %}
         {% endif %}

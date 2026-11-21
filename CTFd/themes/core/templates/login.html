@@ -2,11 +2,11 @@
 {% block body_class %}kids-landing kids-login{% endblock %}
 {% block stylesheets %}
   {{ super() }}
-  <link rel="stylesheet" href="{{ url_for('views.themes_beta', theme='core', path='css/kids-login.css', v='2') }}">
+  <link rel="stylesheet" href="{{ url_for('views.themes_beta', theme='core', path='css/kids-login.css', v='4') }}">
 {% endblock %}
 {% block content %}
 <section class="kids-login-page" aria-labelledby="login-title">
-  <img class="kids-login-board" src="{{ url_for('views.themes_beta', theme='core', path='img/kids-login-board.svg', v='3') }}" alt="" aria-hidden="true">
+  <img class="kids-login-board" src="{{ url_for('views.themes_beta', theme='core', path='img/kids-login-board.svg', v='5') }}" alt="" aria-hidden="true">
   <div class="kids-login-layout">
     <a class="kids-login-brand" href="{{ url_for('views.static_html', route='index') }}" aria-label="VKACTF Kids 2026 — Главная">
       {% include "components/kids-logo.html" %}
@@ -34,11 +34,7 @@
           {{ form.nonce() }}
         </form>
       {% endwith %}
-      {% if registration_visible() %}
-        <p class="kids-login-register">Нет аккаунта? <a href="{{ url_for('auth.register') }}">Зарегистрироваться</a></p>
-      {% endif %}
     </div>
-    <a class="kids-login-reset" href="{{ url_for('auth.reset_password') }}">{% trans %}Forgot your password?{% endtrans %}</a>
   </div>
 </section>
 {% endblock %}

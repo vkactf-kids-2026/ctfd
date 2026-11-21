@@ -4,7 +4,7 @@
 
 {% block content %}
 <section class="kids-hero" aria-labelledby="kids-title">
-  <img class="kids-board" src="{{ url_for('views.themes_beta', theme='core', path='img/kids-board.svg', v='3') }}" alt="" aria-hidden="true">
+  <img class="kids-board" src="{{ url_for('views.themes_beta', theme='core', path='img/kids-board.svg', v='5') }}" alt="" aria-hidden="true">
   <div class="kids-intro">
     <svg class="kids-crown" viewBox="0 0 80 64" aria-hidden="true">
       <path d="m9 17 16 14L40 6l15 25 16-14-6 35c-17-4-33-4-50 0Z" fill="currentColor"/>
@@ -13,6 +13,32 @@
     </svg>
     <h1 id="kids-title"><span>VKACTF</span><span class="kids-blue">KIDS 2026</span></h1>
     <a class="kids-enter" href="{{ url_for('challenges.listing') }}">Участвовать <span aria-hidden="true">→</span></a>
+    <a class="kids-rules-link" href="#rules">Правила и формат флага <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+<section class="kids-rules" id="rules" aria-labelledby="kids-rules-title">
+  <div class="kids-rules-heading">
+    <span class="kids-rules-eyebrow">ПЕРЕД СТАРТОМ</span>
+    <h2 id="kids-rules-title">Правила участия</h2>
+    <p>Решайте задания, находите флаги и отправляйте их на проверку.</p>
+  </div>
+  <div class="kids-rules-grid">
+    <div class="kids-rules-card">
+      <h3>Играйте честно</h3>
+      <ul>
+        <li>Работайте самостоятельно или внутри своей команды. Не передавайте флаги и решения другим участникам соревнования.</li>
+        <li>Атакуйте только ресурсы, указанные в заданиях. Не атакуйте платформу CTFd, инфраструктуру организаторов и других участников.</li>
+        <li>Не мешайте другим: запрещены DoS-атаки и массовый перебор флагов.</li>
+        <li>Нашли ошибку в платформе или задании? Сообщите организаторам.</li>
+      </ul>
+    </div>
+    <div class="kids-rules-card kids-flag-card">
+      <i class="fas fa-flag" aria-hidden="true"></i>
+      <h3>Формат флага</h3>
+      <code class="kids-flag-format">^vka\{[^{}\r\n]+\}$</code>
+      <p>Флаг соответствует этому регулярному выражению: префикс <code>vka</code>, фигурные скобки и непустое содержимое без скобок и переноса строки. Вставьте найденный флаг целиком в поле ответа задания. Сохраняйте регистр символов.</p>
+      <p class="kids-flag-example">Пример: <code>vka{hello_world}</code><br>Это пример формата, а не ответ на задание.</p>
+    </div>
   </div>
 </section>
 {% endblock %}
